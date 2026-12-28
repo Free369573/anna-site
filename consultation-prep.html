@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подготовка к консультации — ЭТАЛОН · Анна Степанова</title>
+<meta name="description" content="Как понять, что вам пора на консультацию, что можно сделать самостоятельно, как проходит первая встреча и что я не обещаю. Честно и по делу.">
+<style>
+  :root {
+    --burgundy: #7d2233;
+    --burgundy-dark: #5e1826;
+    --gold: #c9a45c;
+    --gold-dark: #a8853f;
+    --cream: #f6f1e7;
+    --cream-card: #fbf7ee;
+    --ink: #3a2e2a;
+    --muted: #7a6a60;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PT Serif', Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+  /* Шапка */
+  header {
+    background: linear-gradient(160deg, #fdfaf3 0%, #f4ecdc 100%);
+    border-bottom: 1px solid rgba(201,164,92,.45);
+    padding: 26px 0 30px;
+    text-align: center;
+  }
+  .brand {
+    color: var(--gold-dark);
+    letter-spacing: .35em;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .brand b { color: var(--burgundy); font-weight: 700; }
+  .brand-diamond { color: var(--gold); font-size: 11px; margin-top: 8px; letter-spacing: .5em; }
+
+  /* Ромбы-орнамент */
+  .diamond-row { color: var(--gold); font-size: 12px; letter-spacing: 1.2em; text-align: center; margin: 4px 0 14px; }
+
+  /* Цветок жизни — декоративный фон */
+  .flower {
+    position: fixed;
+    opacity: .05;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  main { position: relative; z-index: 1; padding: 40px 0 10px; }
+
+  h1 {
+    color: var(--burgundy);
+    text-align: center;
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 34px;
+  }
+
+  h2 {
+    color: var(--burgundy);
+    font-size: clamp(20px, 3.4vw, 25px);
+    margin: 44px 0 16px;
+    text-align: center;
+  }
+  h2::after {
+    content: "◆ ◇ ◆";
+    display: block;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: .8em;
+    margin-top: 6px;
+  }
+
+  p { margin: 0 0 16px; }
+  .lead {
+    text-align: center;
+    font-size: 18px;
+    max-width: 620px;
+    margin: 0 auto 8px;
+  }
+
+  /* Карточка */
+  .card {
+    background: var(--cream-card);
+    border: 1px solid rgba(201,164,92,.5);
+    border-radius: 14px;
+    padding: 26px 26px 20px;
+    margin: 18px 0;
+    box-shadow: 0 2px 14px rgba(125,34,51,.06);
+  }
+  .card h3 {
+    color: var(--burgundy);
+    font-size: 19px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .card h3 .num {
+    color: var(--gold-dark);
+    font-size: 15px;
+    letter-spacing: .1em;
+    flex-shrink: 0;
+  }
+  .card ul { margin: 6px 0 4px; padding-left: 4px; list-style: none; }
+  .card li { padding-left: 24px; position: relative; margin-bottom: 10px; }
+  .card li::before {
+    content: "◆";
+    color: var(--gold);
+    font-size: 9px;
+    position: absolute;
+    left: 4px;
+    top: 8px;
+  }
+
+  /* Цитата */
+  .quote {
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(201,164,92,.08);
+    padding: 20px 24px;
+    margin: 22px 0;
+    text-align: center;
+    color: var(--burgundy);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* FAQ */
+  details {
+    background: var(--cream-card);
+    border: 1px solid rgba(201,164,92,.5);
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer;
+    padding: 16px 20px 16px 44px;
+    position: relative;
+    font-weight: 700;
+    color: var(--burgundy);
+    font-size: 17px;
+    user-select: none;
+  }
+  summary::before {
+    content: "◆";
+    color: var(--gold);
+    position: absolute;
+    left: 18px;
+    top: 20px;
+    font-size: 11px;
+  }
+  summary::marker { content: ""; }
+  details[open] summary::before { content: "◆"; color: var(--burgundy); }
+  .faq-body { padding: 0 22px 18px 44px; font-size: 16px; }
+  .faq-body p:last-child { margin-bottom: 0; }
+
+  /* Заполнитель */
+  .fill {
+    background: rgba(201,164,92,.16);
+    border-bottom: 1px dashed var(--gold-dark);
+    color: var(--burgundy-dark);
+    font-weight: 700;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    margin: 40px 0 30px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--burgundy);
+    color: #f6ecdd;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
+  .cta-note { color: var(--muted); font-size: 14px; margin-top: 12px; font-style: italic; }
+
+  /* Футер */
+  footer {
+    text-align: center;
+    padding: 26px 0 34px;
+    color: var(--muted);
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-diamond { color: var(--gold); letter-spacing: .6em; font-size: 10px; margin-bottom: 10px; }
+  .disclaimer { font-size: 12px; color: #9a8b7f; margin-top: 10px; }
+
+  /* Появление при прокрутке */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="flower" style="top:8%; right:-90px;" width="360" height="360" viewBox="0 0 100 100" aria-hidden="true">
+  <g fill="none" stroke="#c9a45c" stroke-width="0.5">
+    <circle cx="50" cy="50" r="20"/><circle cx="50" cy="30" r="20"/><circle cx="50" cy="70" r="20"/>
+    <circle cx="32.7" cy="40" r="20"/><circle cx="67.3" cy="40" r="20"/>
+    <circle cx="32.7" cy="60" r="20"/><circle cx="67.3" cy="60" r="20"/>
+  </g>
+</svg>
+<svg class="flower" style="bottom:-60px; left:-80px;" width="320" height="320" viewBox="0 0 100 100" aria-hidden="true">
+  <g fill="none" stroke="#7d2233" stroke-width="0.5">
+    <circle cx="50" cy="50" r="20"/><circle cx="50" cy="30" r="20"/><circle cx="50" cy="70" r="20"/>
+    <circle cx="32.7" cy="40" r="20"/><circle cx="67.3" cy="40" r="20"/>
+    <circle cx="32.7" cy="60" r="20"/><circle cx="67.3" cy="60" r="20"/>
+  </g>
+</svg>
+
+<header>
+  <div class="container">
+    <div class="brand">ЭТАЛОН <b>·</b> Анна Степанова</div>
+    <div class="brand-diamond">◆ ◇ ◆</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <h1>Подготовка к консультации</h1>
+  <p class="subtitle">Всё, что стоит знать до первой встречи — честно и по делу</p>
+
+  <p class="lead reveal">Первый шаг к специалисту всегда требует смелости, и чаще всего нас останавливают не сомнения «работает ли это», а простые вопросы: сколько это стоит, как будет проходить, что мне с собой брать. Здесь собраны ответы на все эти вопросы — до того, как вы напишете в личку.</p>
+
+  <div class="quote reveal">Этот раздел снимает главный страх: «а вдруг мне продадут волшебную таблетку». Не продадим. Читайте — и решайте спокойно.</div>
+
+  <h2>Пять вещей, которые важно знать заранее</h2>
+
+  <div class="card reveal">
+    <h3><span class="num">◆ 01</span>Как понять, что вам пора обратиться к специалисту</h3>
+    <ul>
+      <li>Одна и та же ситуация повторяется снова и снова — разные люди, разные обстоятельства, один и тот же сценарий.</li>
+      <li>Вы «уже всё понимаете», но поведение не меняется: знание есть, а результата нет.</li>
+      <li>Состояние держится неделями: тревога, апатия, раздражение или тяга к деньгам и отношениям «на износ».</li>
+      <li>Вы много отдаёте другим и почти ничего — себе, и усталость стала фоном.</li>
+      <li>Вы готовы смотреть на себя честно, а не искать, кто виноват снаружи.</li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3><span class="num">◆ 02</span>Что можно попробовать сделать самостоятельно</h3>
+    <ul>
+      <li>Вести дневник состояний: что я чувствую, когда это начинается, что я говорю себе в этот момент.</li>
+      <li>Записать свои денежные и жизненные установки дословно — теми словами, которые звучали в детстве и от которых вы отталкиваетесь.</li>
+      <li>Попробовать практику замедления: один день без телефона и спешки, в тишине. Многие ответы приходят именно там.</li>
+      <li>Начать с бесплатных инструментов ЭТАЛОН: дневник самопрограммирования и первый шаг игры «Разрыв денежных сценариев» — они дают опору уже на старте.</li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3><span class="num">◆ 03</span>Как проходит первая консультация</h3>
+    <ul>
+      <li>Мы знакомимся и вы рассказываете запрос своими словами — я не перебиваю и не ставлю диагнозов.</li>
+      <li>Вместе находим, что именно держит ситуацию: программа, установка, привычное состояние.</li>
+      <li>Вы получаете разотождествление с тем, что вас триггерит, — прямо в моменте, способом, подходящим именно вам.</li>
+      <li>В конце — конкретный шаг на неделю вперёд, чтобы первая встреча не «испарилась» в быту.</li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3><span class="num">◆ 04</span>Какие вопросы можно решить за одну встречу</h3>
+    <ul>
+      <li>Увидеть и назвать сценарий, который повторяется, — и разотождествиться с ним.</li>
+      <li>Снять конкретное состояние: тревогу перед событием, обиду, чувство «я не заслуживаю».</li>
+      <li>Прояснить запрос: что на самом деле вы хотите от ситуации, а не «что положено хотеть».</li>
+      <li>Глубокие многослойные темы за раз не «закрываются» — и честно скажу, если нужна серия встреч. Пакет — всегда по желанию, не по принуждению.</li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <h3><span class="num">◆ 05</span>Что я как специалист точно не буду вам обещать</h3>
+    <ul>
+      <li>Не обещаю результат «за один сеанс навсегда» — реальность меняется действием, а не обещанием.</li>
+      <li>Не обещаю, что будет легко: смотреть на себя честно бывает непросто, но за этим стоит настоящая свобода.</li>
+      <li>Не заменяю врача: при медицинских и психиатрических состояниях консультация идёт параллельно с лечением, а не вместо него.</li>
+      <li>Не давлю на покупку пакетов: одна встреча — это нормально и достаточно для многих запросов.</li>
+    </ul>
+  </div>
+
+  <h2>Частые вопросы</h2>
+  <p class="lead" style="margin-bottom:6px;">Ответы на то, что чаще всего спрашивают в личке — теперь без очереди и ожидания.</p>
+
+  <details class="reveal">
+    <summary>Сколько стоит консультация?</summary>
+    <div class="faq-body">
+      <p>Стоимость консультации — <span class="fill">впишите цену</span>. В стоимость входит сама встреча и краткое резюме с шагами после неё. Оплата — <span class="fill">способ оплаты</span>. Если сейчас не время — скажите об этом прямо на первой встрече, я подскажу, с чего начать бесплатно.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Как проходит встреча: формат и длительность</summary>
+    <div class="faq-body">
+      <p>Консультации проходят <span class="fill">онлайн / очно</span> длительностью <span class="fill">60 / 90 минут</span> в <span class="fill">Zoom / Telegram</span>. Вы можете быть в привычной домашней обстановке — специально готовиться не нужно.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Как подготовиться к первой встрече?</summary>
+    <div class="faq-body">
+      <p>Ничего особенного не нужно. Достаточно спокойного места на время встречи и желания говорить честно. Если захотите — запишите заранее: что повторяется в вашей жизни и что вы хотите изменить. Это помогает, но не обязательно.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Всё, что я скажу, останется между нами?</summary>
+    <div class="faq-body">
+      <p>Да. Всё, что вы расскажете на консультации, остаётся между нами. Записи встреч не ведутся и не передаются третьим лицам. Обратная анонимизация — по вашему желанию.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Кому я точно не подойду?</summary>
+    <div class="faq-body">
+      <p>Честно: моя работа — не волшебная таблетка и не «исправить вас». Если вы ждёте, что всё изменит только специалист, а вы ничего делать не будете, — мы не сработаемся. Если сейчас острое состояние, требующее врача, — первый шаг не ко мне, и я подскажу, куда обратиться.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Что после первой встречи?</summary>
+    <div class="faq-body">
+      <p>После встречи у вас на руках конкретный шаг на неделю. Дальше — как комфортно вам: кто-то приходит один раз и работает с инструментами ЭТАЛОН самостоятельно, кто-то берёт серию встреч. Никаких «пакетов навязывать» не будет — решение всегда за вами.</p>
+    </div>
+  </details>
+
+  <details class="reveal">
+    <summary>Как быстро можно попасть на консультацию?</summary>
+    <div class="faq-body">
+      <p>Обычно ближайшее свободное время — <span class="fill">впишите срок / расписание</span>. Записаться можно в один шаг: через кнопку ниже или в Telegram — ответ приходит в течение дня.</p>
+    </div>
+  </details>
+
+  <div class="cta reveal">
+    <a class="btn" href="#" id="cta-link">Записаться на консультацию →</a>
+    <p class="cta-note">Первый шаг — самый смелый. Дальше идёт уже не в одиночку.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-diamond">◆ ◇ ◆</div>
+  <div>ЭТАЛОН · Анна Степанова — <a href="https://t.me/Got_etalon" style="color:var(--gold-dark); text-decoration:none;">Telegram-канал</a> · <a href="index.html" style="color:var(--gold-dark); text-decoration:none;">На главную</a></div>
+  <div class="disclaimer">Консультации не являются медицинской услугой и не заменяют лечение у врача. Реквизиты — в разделе «О проекте».</div>
+</footer>
+
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script>
+  // Появление блоков при прокрутке
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
